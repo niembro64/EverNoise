@@ -46,6 +46,22 @@ Central F-Droid inclusion requires its separate submission/review process and
 policy checks; MIT licensing alone does not guarantee acceptance. App development
 used AI assistance and that is disclosed rather than hidden from any catalog.
 
+## Alternative Android stores
+
+Use `distribution/store-listing.json` for store text, public links, release details
+and screenshot paths. Keep its version and APK hash aligned with the signed APK.
+Reuse the existing signing key across stores so users can install updates.
+
+For Uptodown, review both **Manage app licensing** and **Manage file licensing**.
+The file license does not inherit the app license. Set both to Free and MIT, with
+no ads, purchases or subscriptions, and include the source, license and notices
+links. Upload at least three screenshots, select English as the file language,
+and save the English release notes before submitting the full app for review.
+
+An APK marked Pending review does not mean the app listing was submitted. Verify
+the full-app submission confirmation and record the portal status separately from
+public availability. See [the December 9 store record](ANDROID_STORES_2026-12-09.md).
+
 ## Web and hosting
 
 Build WASM, run tests, and `node web/scripts/build.mjs`. The resulting `web/dist/`

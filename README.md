@@ -26,7 +26,7 @@ interrupt any app; this project does not promise immunity to the operating syste
 | `shared/dsp/` | One canonical C generator, complementary filters, loudness and peak protection |
 | `shared/analysis/` | Seven-window, 1,024-row spectral analysis; Accelerate or portable FFT |
 | `shared/visuals/` | Shared Android/web GLSL port of the Apple liquid ribbon material |
-| `distribution/` | Public F-Droid metadata; no signing secrets |
+| `distribution/` | Public Android store text, screenshots and F-Droid metadata; no signing secrets |
 | `scripts/`, `docs/` | Build, verification and release procedures |
 
 The original Git history is preserved. The Apple generator has not been replaced
