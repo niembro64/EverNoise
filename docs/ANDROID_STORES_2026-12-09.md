@@ -36,9 +36,33 @@ after its listing is available.
 
 ## Samsung Galaxy Store
 
-Account setup is not complete, and no app was submitted. The linked Google
-sign-in asks for an additional permission before it can continue. This account
-step is pending; it does not affect the Uptodown submission.
+Samsung account sign-in is complete. Seller Portal registration reached Step 2,
+Basic Information, after the terms step. The live form offers Corporate Business
+and Sole Proprietorship under Corporate Seller.
+
+Registration is waiting for the owner's confirmed legal seller type/name,
+address and phone number. The form warns that seller contact information may be
+displayed to store users. No seller registration or app submission was completed.
+Do not copy account credentials, identity documents or private contact details
+into this public repository.
+
+Samsung requires commercial seller approval for free apps too. Business
+verification is a separate step after registration. The account's country is
+USA; Samsung warns that it cannot be changed within Seller Portal after signup.
+See [Samsung's account requirements](https://developer.samsung.com/galaxy-store/prepare.html).
+
+Draft store text and review notes are in
+[`distribution/samsung-listing.json`](../distribution/samsung-listing.json).
+The existing APK remains unchanged. Four new screenshots are still needed:
+Samsung specifies 4–8 images with a maximum 2:1 aspect ratio; the current captures
+are 1080×2400 (2.222:1). The existing 512×512 icon meets its documented size rule.
+See [Samsung's metadata and image requirements](https://developer.samsung.com/galaxy-store/galaxy-store-developer-api/content-publish-api/reference.html).
+
+A local `EverNoise Store Screenshots` emulator was prepared with the Pixel 3a XL
+profile: Android 16 / API 36, 1080×2160, 400 dpi. The existing signed APK installed
+successfully. Screenshot capture did not finish because desktop controls could
+not reliably target the emulator window. No new screenshots are claimed ready.
+Capture Med, High, Max and Settings before submission. The emulator is stopped.
 
 ## Existing Android distribution
 

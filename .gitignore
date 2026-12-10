@@ -4,6 +4,7 @@
 .swiftpm/
 **/build/
 **/.gradle/
+**/.idea/
 **/.cxx/
 **/local.properties
 node_modules/
