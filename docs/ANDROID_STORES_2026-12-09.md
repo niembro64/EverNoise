@@ -1,5 +1,8 @@
 # Android store submissions, December 9–10, 2026
 
+This entry covers version 1.0.0. The [December 10 release](RELEASE_2026-12-10.md)
+records version 1.1.0 and its store review status.
+
 ## Uptodown
 
 EverNoise was submitted for review from the signed-in developer console.
