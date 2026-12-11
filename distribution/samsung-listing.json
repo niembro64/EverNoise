@@ -1,16 +1,21 @@
 {
   "store": "Samsung Galaxy Store",
   "shared_listing": "distribution/store-listing.json",
-  "status": "Draft materials only; seller registration incomplete and app not submitted",
+  "status": "Store materials ready. Publication is on hold at seller registration.",
   "short_description": "Smooth sleep noise. Your own mix.",
   "default_language": "ENG",
   "copyright_holder": "Eric Niemeyer",
   "price_usd": 0,
   "publication": "Automatically after approval",
   "review_notes": "EverNoise generates continuous noise locally. No login, server, subscription, purchase or advertisement is required. If audio is paused, tap the large play button. Use the High, Mid and Low rows to change the mix. The gear opens Mono/Stereo, Animations and App Loudness. Med shows an animated infinity, High adds background ribbons, Max shows the live output spectrogram, and Off disables animation. Playback continues when the app is backgrounded or the screen is locked. Notification permission enables the playback notification. Notification and Lock Screen media controls can pause or resume playback. A Home Screen widget and Quick Settings tile also provide playback controls. Phone calls, other apps taking audio focus and system battery restrictions can interrupt playback. The app does not request microphone or network access. This is the native Android release, not a web wrapper. Source and license links are in the shared listing.",
-  "screenshots": [],
-  "screenshot_status": "Four actual Android captures are required before submission. Existing 1080x2400 captures exceed Samsung's documented maximum 2:1 aspect ratio.",
-  "requirements_checked_on": "2026-12-09",
+  "screenshots": [
+    "distribution/samsung-screenshots/01-infinity.png",
+    "distribution/samsung-screenshots/02-ribbons.png",
+    "distribution/samsung-screenshots/03-spectrogram.png",
+    "distribution/samsung-screenshots/04-settings.png"
+  ],
+  "screenshot_status": "Captured from the signed 1.0.0 (1) APK on an Android 16 emulator at 1080×2160 and 400 dpi. The gallery shows Med, High, Max and Settings.",
+  "requirements_checked_on": "2026-12-10",
   "requirements": {
     "short_description_max_bytes": 40,
     "description_max_bytes": 4000,

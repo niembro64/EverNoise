@@ -1,4 +1,4 @@
-# Android store submission — December 9, 2026
+# Android store submissions, December 9–10, 2026
 
 ## Uptodown
 
@@ -30,9 +30,23 @@ The signed APK and app code were not changed for this submission. The store text
 and asset paths are in [`distribution/store-listing.json`](../distribution/store-listing.json).
 The three tracked screenshots match the uploaded files byte for byte.
 
-Uptodown states that review can take a few days, depending on submission volume.
-Check the portal for approval or requested changes. Add a public store link only
-after its listing is available.
+On December 10, the [version dashboard](https://www.uptodown.dev/apps/1001003603/files)
+still showed **Pending revision** for the listing and **Pending review** for
+version 1.0.0 (1). The publication date was blank.
+
+## APKMirror
+
+On December 10, APKMirror showed a success check beside the signed
+`EverNoise-1.0.0.apk` and confirmed the upload. The submission included the
+release notes and links to the developer's GitHub release and Android install
+page. The file matches the SHA-256 above. APKMirror's editors decide whether to
+publish a new app. See the [upload form](https://www.apkmirror.com/apk-upload/)
+and [editorial policy](https://www.apkmirror.com/faq/).
+
+## OpenAPK
+
+OpenAPK acknowledged the EverNoise submission on December 10 and said its team
+would review it. [Submission form](https://www.openapk.net/submitapp).
 
 ## Samsung Galaxy Store
 
@@ -40,33 +54,24 @@ Samsung account sign-in is complete. Seller Portal registration reached Step 2,
 Basic Information, after the terms step. The live form offers Corporate Business
 and Sole Proprietorship under Corporate Seller.
 
-Registration is waiting for the owner's confirmed legal seller type/name,
-address and phone number. The form warns that seller contact information may be
-displayed to store users. No seller registration or app submission was completed.
-Do not copy account credentials, identity documents or private contact details
-into this public repository.
+The US registration form requires business details and warns that seller contact
+information may appear on the store listing. Samsung also requires commercial
+seller approval for free apps. Publication is on hold at registration. No app was
+submitted. See [Samsung's account requirements](https://developer.samsung.com/galaxy-store/prepare.html).
 
-Samsung requires commercial seller approval for free apps too. Business
-verification is a separate step after registration. The account's country is
-USA; Samsung warns that it cannot be changed within Seller Portal after signup.
-See [Samsung's account requirements](https://developer.samsung.com/galaxy-store/prepare.html).
+Keep account credentials, identity documents and private contact details outside
+this public repository.
 
-Draft store text and review notes are in
-[`distribution/samsung-listing.json`](../distribution/samsung-listing.json).
-The existing APK remains unchanged. Four new screenshots are still needed:
-Samsung specifies 4–8 images with a maximum 2:1 aspect ratio; the current captures
-are 1080×2400 (2.222:1). The existing 512×512 icon meets its documented size rule.
-See [Samsung's metadata and image requirements](https://developer.samsung.com/galaxy-store/galaxy-store-developer-api/content-publish-api/reference.html).
-
-A local `EverNoise Store Screenshots` emulator was prepared with the Pixel 3a XL
-profile: Android 16 / API 36, 1080×2160, 400 dpi. The existing signed APK installed
-successfully. Screenshot capture did not finish because desktop controls could
-not reliably target the emulator window. No new screenshots are claimed ready.
-Capture Med, High, Max and Settings before submission. The emulator is stopped.
+On December 10, four gallery images were captured from the signed 1.0.0 (1)
+release on an Android 16 emulator at 1080×2160 and 400 dpi. They show the Med
+infinity, High ribbons, Max spectrogram and Settings. Each PNG has a 2:1 aspect
+ratio. The 512×512 icon meets Samsung's size rule. The listing text, review notes
+and paths to the four images are in the [Samsung listing](../distribution/samsung-listing.json).
+See [Samsung's image requirements](https://developer.samsung.com/galaxy-store/galaxy-store-developer-api/content-publish-api/reference.html).
 
 ## Existing Android distribution
 
 The [signed APK release](https://github.com/niembro64/EverNoise/releases/tag/android-v1.0.0)
-and [Android install page](https://niemo.io/evernoise/app/android.html) remain the
-available distribution paths. The publisher-operated F-Droid repository is
-separate from the central F-Droid catalog and from either store submission.
+and [Android install page](https://niemo.io/evernoise/app/android.html) are public.
+The install page also links to the publisher's F-Droid repository. The central
+F-Droid catalog has its own review process.

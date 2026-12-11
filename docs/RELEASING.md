@@ -60,12 +60,16 @@ and save the English release notes before submitting the full app for review.
 
 An APK marked Pending review does not mean the app listing was submitted. Verify
 the full-app submission confirmation and record the portal status separately from
-public availability. See [the December 9 store record](ANDROID_STORES_2026-12-09.md).
+public availability. See the [Android store submission record](ANDROID_STORES_2026-12-09.md).
+
+For APKMirror, upload the signed release APK with its release notes and source
+link. Check the result for each file. APKMirror's editors decide which new apps
+to publish. See the [upload form](https://www.apkmirror.com/apk-upload/).
 
 For Samsung, apply the overrides and review notes in
 `distribution/samsung-listing.json` to the common store text. Its short description
-limit is 40 UTF-8 bytes. Prepare 4–8 actual app screenshots within the documented
-2:1 aspect-ratio limit; the Uptodown captures are too tall for that rule. Keep
+limit is 40 UTF-8 bytes. Use the four 2:1 images in `distribution/samsung-screenshots/`
+for release 1.0.0. Recapture screens that change in later releases. Keep
 the existing signed APK and its package name. Seller registration, commercial
 seller approval, app registration, review and publication are separate states.
 See [Samsung's submission guide](https://developer.samsung.com/galaxy-store/launch.html).
