@@ -1,7 +1,6 @@
 import Foundation
 
-/// Relative band weights: off, then -30, -18, -12, -6, and 0 dB before shared
-/// loudness normalization. A proportional change preserves tone and loudness.
+/// Saved button positions. Each band has its own acoustic center at position three.
 public struct NoiseMix: Equatable, Hashable, Sendable {
     public let lows: Int
     public let highs: Int
@@ -12,9 +11,8 @@ public struct NoiseMix: Equatable, Hashable, Sendable {
     /// keys remain untouched, so neither a second load nor a rollback shifts them.
     public static let preferenceKey = "mixLevelsV2"
     public static let baseline = NoiseMix(highs: 0, mids: 0)
-    /// Same -12/-12/-18 dB balance, now fourth Low/Mid and third High.
-    /// The original Brown baseline remains available and is never redefined.
-    public static let defaultMix = NoiseMix(highs: 2, mids: 3, lows: 3)
+    /// Center all three rows on first launch.
+    public static let defaultMix = NoiseMix(highs: 3, mids: 3, lows: 3)
 
     public init(highs: Int, mids: Int, lows: Int = maximumLevel) {
         self.lows = Self.clamp(lows)
@@ -26,13 +24,13 @@ public struct NoiseMix: Equatable, Hashable, Sendable {
     public static func relativeDecibels(at level: Int) -> Double? {
         [nil, -30, -18, -12, -6, 0][clamp(level)]
     }
-    /// Power relative to a full-strength band, before shared normalization.
+    /// Power relative to the last button in the same row, used by the artwork.
     public static func relativePower(at level: Int) -> Double {
         relativeDecibels(at: level).map { pow(10, $0 / 10) } ?? 0
     }
     public static func levelDescription(_ level: Int) -> String {
         guard let dB = relativeDecibels(at: level) else { return "Off" }
-        return "\(clamp(level)) of \(maximumLevel), \(Int(dB)) decibels relative"
+        return "\(clamp(level)) of \(maximumLevel), \(Int(dB + 12)) decibels from center"
     }
 
     public var summary: String { "Low \(lows) · Mid \(mids) · High \(highs)" }

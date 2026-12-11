@@ -9,7 +9,7 @@ struct NoiseMixTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         #expect(NoiseMix.load(from: defaults) == .defaultMix)
-        #expect(NoiseMix.defaultMix == NoiseMix(highs: 2, mids: 3, lows: 3))
+        #expect(NoiseMix.defaultMix == NoiseMix(highs: 3, mids: 3, lows: 3))
         defaults.set("brown", forKey: "selectedNoise")
         #expect(NoiseMix.load(from: defaults) == .baseline, "An explicitly saved original Brown must remain unchanged")
         defaults.set("gray", forKey: "selectedNoise")
@@ -74,6 +74,20 @@ struct NoiseMixTests {
                 "Incomplete new data falls back to the intact old balance")
         defaults.set(["low": Int.max, "mid": Int.min, "high": 1], forKey: NoiseMix.preferenceKey)
         #expect(NoiseMix.load(from: defaults) == NoiseMix(highs: 1, mids: 0, lows: 5))
+    }
+
+    @Test func bandCentersMatchThePreviousFiveThreeOneMix() {
+        let expected = [[-18, -6, 0, 6, 12], [-30, -18, -12, -6, 0], [-48, -36, -30, -24, -18]]
+        for (band, decibels) in expected.enumerated() {
+            #expect(BNMixAmplitudeForBandLevel(Int32(band), 0) == 0)
+            for (index, db) in decibels.enumerated() {
+                let amplitude = BNMixAmplitudeForBandLevel(Int32(band), Int32(index + 1))
+                #expect(abs(20 * log10(amplitude) - Double(db)) < 1e-12)
+            }
+        }
+        #expect(BNMixAmplitudeForBandLevel(0, 3) == 1)
+        #expect(BNMixAmplitudeForBandLevel(1, 3) == 0.251188643150958)
+        #expect(BNMixAmplitudeForBandLevel(2, 3) == 0.03162277660168379)
     }
 
     @Test func sixLevelsMatchProductionDSPAndAddATraceOfPower() {

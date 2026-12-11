@@ -25,7 +25,7 @@ final class Preferences {
     return new Preferences(
         p.getInt("low", 3),
         p.getInt("mid", 3),
-        p.getInt("high", 2),
+        p.getInt("high", 3),
         p.getBoolean("stereo", true),
         p.getInt("offset", 0),
         p.getInt("visuals", 2));

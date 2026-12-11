@@ -9,7 +9,7 @@ struct PlaybackSnapshot: Codable, Equatable, Sendable {
     var status: Status = .paused
     var low = 3
     var mid = 3
-    var high = 2
+    var high = 3
     var isPlaying: Bool { status == .playing }
     var isSilent: Bool { low == 0 && mid == 0 && high == 0 }
     var caption: String {

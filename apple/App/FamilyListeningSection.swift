@@ -5,13 +5,11 @@ import SwiftUI
 struct FamilyListeningSection: View {
     var body: some View {
         Section {
-            Text("A broad, adjustable blanket of sound for your household, with babies, children and pets in mind. Children, dogs and cats may hear high frequencies you no longer notice. EverNoise keeps those upper sounds available, so you can shape a mix for the ones you care for as well as yourself.")
+            Text("Babies, children and pets may hear high frequencies that you cannot hear.")
                 .accessibilityIdentifier("familyHearingGuidance")
-            Text("Hearing varies with age, species and individual sensitivity. EverNoise reaches the upper end of human hearing; dogs, cats and some other pets can hear higher still. It cannot cover their entire hearing range. What reaches their ears also depends on your speaker.")
-            Text("For babies and children, keep the speaker as far from them as possible, use the lowest practical volume, and limit listening time. Do not raise the volume just because you cannot hear a high frequency. Ask your pediatrician about use with your child.")
+            Text("Use the lowest practical volume. Keep speakers away from children and limit listening time. Give pets a quiet place to go.")
                 .accessibilityIdentifier("familyListeningGuidance")
-            Text("For pets, begin quietly, watch their response, and let them move to a quiet space. Stop if the sound seems to bother them.")
-            Text("Peak protection controls digital peaks; it does not measure sound at anyone’s ears or guarantee a safe listening level. EverNoise has no automatic time limit, so a caregiver needs to stop playback. The spectrogram shows the generated signal, not the sound level in the room.")
+            Text("The spectrogram shows the sound the app generates. It cannot measure the volume at your ears.")
             #if os(tvOS)
             Text("Guidance: American Academy of Pediatrics, Preventing Excessive Noise Exposure (2023).")
                 .font(AppTypography.footnote)
@@ -19,7 +17,7 @@ struct FamilyListeningSection: View {
             Link("Pediatric listening guidance", destination: URL(string: "https://doi.org/10.1542/peds.2023-063752")!)
             #endif
         } header: {
-            Text("For the ones you care for").font(AppTypography.heading)
+            Text("Listening guidance").font(AppTypography.heading)
         }
     }
 }

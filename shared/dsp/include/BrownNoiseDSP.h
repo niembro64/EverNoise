@@ -87,8 +87,10 @@ typedef struct {
 BNMixGenerator *BNMixCreate(uint64_t seed);
 void BNMixDestroy(BNMixGenerator *generator);
 enum { BNMixLevelCount = 6 };
-// Off, -30, -18, -12, -6, 0 dB. Each complete mix is one atomic command.
+// Off and five active positions. Each complete mix is one atomic command.
 // Exposed for independent calibration and Swift/DSP agreement checks.
+// Bands are ordered Low, Mid, High. The legacy single-row function returns the Mid weight.
+double BNMixAmplitudeForBandLevel(int band, int level);
 double BNMixAmplitudeForLevel(int level);
 void BNMixSetLevels(BNMixGenerator *generator, int low, int mid, int high);
 void BNMixSetStereo(BNMixGenerator *generator, bool stereo);

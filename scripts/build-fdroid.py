@@ -6,7 +6,11 @@ root=Path(__file__).resolve().parent.parent
 stage=root/'artifacts/fdroid'
 (stage/'repo').mkdir(parents=True,exist_ok=True)
 shutil.copytree(root/'distribution/metadata',stage/'metadata',dirs_exist_ok=True)
-shutil.copy2(root/'android/app/build/outputs/apk/release/app-release.apk',stage/'repo/io.niemo.evernoise_1.apk')
+build = root / 'android/app/build/outputs/apk/release'
+metadata = json.loads((build / 'output-metadata.json').read_text())
+release, = metadata['elements']
+filename = f"{metadata['applicationId']}_{release['versionCode']}.apk"
+shutil.copy2(build / release['outputFile'], stage / 'repo' / filename)
 shutil.copy2(root/'web/src/icon-192.png',stage/'repo-icon.png')
 key=json.loads((Path.home()/'.config/evernoise/signing.json').read_text())['repository']
 password=Path(key['password_file']).read_text().strip()

@@ -82,7 +82,7 @@ final class TVPlaybackUITests: XCTestCase {
         for band in ["low", "mid", "high"] {
             select(app.buttons["band-\(band)-1"], in: app)
             XCTAssertTrue(app.buttons["band-\(band)-1"].isSelected)
-            XCTAssertTrue(app.buttons["band-\(band)-1"].label.contains("-30 decibels"))
+            XCTAssertTrue(app.buttons["band-\(band)-1"].label.contains("-18 decibels from center"))
         }
         let levels = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         levels.name = "TV-six-button-mix"; levels.lifetime = .keepAlways; add(levels)

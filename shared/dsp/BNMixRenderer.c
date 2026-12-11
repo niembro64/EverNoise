@@ -37,13 +37,20 @@ struct BNMixGenerator {
 };
 
 static int clampLevel(int x) { return x < 0 ? 0 : x >= BNMixLevelCount ? BNMixLevelCount - 1 : x; }
-double BNMixAmplitudeForLevel(int level) {
-    // Keep the original four nonzero weights bit-for-bit. Only the -30 dB
-    // choice is new; filters, normalization and peak protection are unchanged.
-    static const double weights[BNMixLevelCount] = {
-        0, .03162277660168379, .12589254117941673, .251188643150958, .5011872336272722, 1
+double BNMixAmplitudeForBandLevel(int band, int level) {
+    // Relative dB at positions 1–5, before loudness normalization:
+    // Low  -18, -6,   0,  +6, +12
+    // Mid  -30, -18, -12,  -6,   0
+    // High -48, -36, -30, -24, -18
+    static const double weights[3][BNMixLevelCount] = {
+        {0, .12589254117941673, .5011872336272722, 1, 1.9952623149688795, 3.9810717055349722},
+        {0, .03162277660168379, .12589254117941673, .251188643150958, .5011872336272722, 1},
+        {0, .003981071705534973, .015848931924611134, .03162277660168379, .06309573444801933, .12589254117941673}
     };
-    return weights[clampLevel(level)];
+    return band >= 0 && band < 3 ? weights[band][clampLevel(level)] : 0;
+}
+double BNMixAmplitudeForLevel(int level) {
+    return BNMixAmplitudeForBandLevel(1, level);
 }
 static uint64_t splitMix(uint64_t *state) {
     uint64_t z = (*state += UINT64_C(0x9E3779B97F4A7C15));
@@ -67,7 +74,7 @@ static inline double noise(BNMixGenerator *g, int channel, int band) {
 static void setShape(BNMixGenerator *g, int packed, bool immediate) {
     double q[3], energy = 0;
     for (int b = 0; b < 3; ++b) {
-        q[b] = BNMixAmplitudeForLevel((packed >> (3*b)) & 7) / g->inverseBandRMS[b];
+        q[b] = BNMixAmplitudeForBandLevel(b, (packed >> (3*b)) & 7) / g->inverseBandRMS[b];
         energy += q[b]*q[b];
     }
     bool audible = energy > 0;
@@ -87,7 +94,7 @@ static void setShape(BNMixGenerator *g, int packed, bool immediate) {
 BNMixGenerator *BNMixCreate(uint64_t seed) {
     BNMixGenerator *g = calloc(1, sizeof(*g));
     if (!g) return NULL;
-    atomic_init(&g->levels, 3 | (3 << 3) | (2 << 6));
+    atomic_init(&g->levels, 3 | (3 << 3) | (3 << 6));
     atomic_init(&g->stereo, 1); atomic_init(&g->offset, 0);
     atomic_init(&g->playing, 1); atomic_init(&g->silent, 1);
     atomic_init(&g->renderedFrames, 0);

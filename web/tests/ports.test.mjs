@@ -23,7 +23,10 @@ test("saved preferences recover from corrupt data without loud surprises", () =>
   assert.deepEqual(normalize(null), DEFAULTS);
   assert.equal(normalize({ offset: 99 }).offset, 3);
   assert.equal(normalize({ offset: -99 }).offset, -18);
-  assert.equal(normalize({ high: NaN }).high, 2);
+  assert.equal(normalize({ high: NaN }).high, 3);
+  assert.deepEqual([DEFAULTS.low, DEFAULTS.mid, DEFAULTS.high], [3, 3, 3]);
+  const saved = load({ getItem: () => JSON.stringify({ low: 5, mid: 3, high: 1 }) });
+  assert.deepEqual([saved.low, saved.mid, saved.high], [5, 3, 1]);
   assert.equal(power(0), 0);
   assert.ok(power(1) < 0.002);
   for (let i = 0; i <= 100; i++)

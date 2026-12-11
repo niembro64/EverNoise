@@ -6,12 +6,14 @@
   "author": "Eric Niemeyer",
   "publisher": "Niemo Games",
   "platform": "Android",
-  "version_name": "1.0.0",
-  "version_code": 1,
+  "version_name": "1.1.0",
+  "version_code": 2,
   "package_name": "io.niemo.evernoise",
   "minimum_android": "8.0",
   "minimum_sdk": 26,
-  "languages": ["English"],
+  "languages": [
+    "English"
+  ],
   "distribution_model": "Free",
   "ads": false,
   "in_app_purchases": false,
@@ -22,13 +24,13 @@
   "source_code": "https://github.com/niembro64/EverNoise",
   "license_url": "https://github.com/niembro64/EverNoise/blob/main/LICENSE",
   "notices_url": "https://github.com/niembro64/EverNoise/blob/main/THIRD_PARTY_NOTICES.md",
-  "apk_url": "https://niemo.io/evernoise/app/fdroid/repo/io.niemo.evernoise_1.apk",
-  "apk_sha256": "012850b57624989b412b7560c2628d09fc6e42fb20b0d8bff477070b3bff3dd3",
+  "apk_url": "https://niemo.io/evernoise/app/fdroid/repo/io.niemo.evernoise_2.apk",
+  "apk_sha256": "041218607aead4abd6d648f557e09b82d6e0f036c6485013d9a7a0a392f31388",
   "icon": "distribution/metadata/io.niemo.evernoise/en-US/images/icon.png",
   "screenshots": [
     "distribution/metadata/io.niemo.evernoise/en-US/images/phoneScreenshots/01-infinity.png",
     "distribution/metadata/io.niemo.evernoise/en-US/images/phoneScreenshots/02-ribbons.png",
     "distribution/metadata/io.niemo.evernoise/en-US/images/phoneScreenshots/03-spectrogram.png"
   ],
-  "release_notes": "First native Android release. Includes continuous on-device noise, a saved three-band mix, mono and stereo audio, App Loudness, background playback, media controls, a widget, a Quick Settings tile, and optional infinity, ribbon and spectrogram visuals."
+  "release_notes": "The middle Low, Mid and High buttons now give a deep, balanced mix. New installs start in the middle. Your saved button positions carry forward. Settings puts listening tips and playback help in one place."
 }

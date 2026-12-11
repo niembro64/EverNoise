@@ -117,8 +117,8 @@ public final class MainActivity extends Activity {
                     : " "
                         + level
                         + " of 5, "
-                        + new int[] {0, -30, -18, -12, -6, 0}[level]
-                        + " decibels relative"));
+                        + new int[] {0, -18, -6, 0, 6, 12}[level]
+                        + " decibels from center"));
         b.setOnClickListener(
             v -> {
               int[] values = {prefs.high, prefs.mid, prefs.low};
@@ -275,18 +275,26 @@ public final class MainActivity extends Activity {
           }
         });
     space(box);
-    box.addView(text("Your sound, close at hand", 20, 0xffddddE5));
-    paragraph(
-        box,
-        "Use the playback notification or Lock Screen to play and pause. Add EverNoise from your"
-            + " Home Screen’s widget picker, or edit Quick Settings and add the EverNoise tile."
-            + " Headphone media buttons work too.");
-    paragraph(
-        box,
-        "Audio continues with the screen off. Phone calls, another app taking audio focus, a"
-            + " disconnected headset, force-stop, or device shutdown can interrupt playback. Some"
-            + " manufacturers impose extra battery restrictions; use the system’s app battery"
-            + " settings if needed.");
+    Button help = new Button(this);
+    help.setText("Help");
+    help.setAllCaps(false);
+    help.setOnClickListener(v -> showHelp());
+    box.addView(help);
+    new AlertDialog.Builder(this)
+        .setTitle("Settings")
+        .setView(scroll)
+        .setPositiveButton("Done", null)
+        .show();
+  }
+
+  private void showHelp() {
+    ScrollView scroll = new ScrollView(this);
+    LinearLayout box = new LinearLayout(this);
+    box.setOrientation(LinearLayout.VERTICAL);
+    box.setPadding(dp(24), dp(12), dp(24), dp(24));
+    scroll.addView(box);
+    paragraph(box, "Start with Low, Mid and High in the middle. Tap smaller or larger dots to change the mix. The hollow circle turns a band off. Your mix is saved on this device.");
+    paragraph(box, "Use the notification, Lock Screen, Home Screen widget or Quick Settings tile to play and pause. Calls and battery restrictions can interrupt playback.");
     Button battery = new Button(this);
     battery.setText("App battery & permissions");
     battery.setAllCaps(false);
@@ -297,22 +305,10 @@ public final class MainActivity extends Activity {
                 new Intent(
                     Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     android.net.Uri.parse("package:" + getPackageName()))));
-    space(box);
-    box.addView(text("For the ones you care for", 20, 0xffdddde5));
-    paragraph(
-        box,
-        "Babies, children and pets may hear frequencies you do not. EverNoise tapers at the edges"
-            + " of the human audible range; it does not cover pets’ entire hearing ranges. Keep"
-            + " listening quiet, place speakers away from a child’s head, and give pets a quiet"
-            + " place to retreat. Digital peak protection is not a limit on sound pressure at"
-            + " anyone’s ears.");
-    paragraph(
-        box,
-        "Generated on your device. No microphone, account, ads, network access or tracking. Your"
-            + " preferences stay on this device.\n\n"
-            + "EverNoise 1.0.0");
+    paragraph(box, "Use a low volume. Keep speakers away from children and give pets a quiet place to go.");
+    paragraph(box, "Sound is generated on this device. EverNoise works offline and does not collect personal data.");
     new AlertDialog.Builder(this)
-        .setTitle("Settings")
+        .setTitle("Help")
         .setView(scroll)
         .setPositiveButton("Done", null)
         .show();
