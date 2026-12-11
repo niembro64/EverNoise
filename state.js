@@ -2,7 +2,7 @@ export const DB = [null, -30, -18, -12, -6, 0];
 export const DEFAULTS = Object.freeze({
   low: 3,
   mid: 3,
-  high: 2,
+  high: 3,
   stereo: true,
   offset: 0,
   visuals: 2,
@@ -15,7 +15,7 @@ export function normalize(value = {}) {
   return {
     low: integer(value.low, 3, 0, 5),
     mid: integer(value.mid, 3, 0, 5),
-    high: integer(value.high, 2, 0, 5),
+    high: integer(value.high, DEFAULTS.high, 0, 5),
     stereo: typeof value.stereo === "boolean" ? value.stereo : true,
     offset: integer(value.offset, 0, -18, 3),
     visuals: integer(value.visuals, 2, 0, 4),

@@ -44,7 +44,7 @@ for (const [name, index] of [
     b.setAttribute("role", "radio");
     b.setAttribute(
       "aria-label",
-      i === 0 ? `${name} off` : `${name} ${i} of 5, ${DB[i]} decibels relative`,
+      i === 0 ? `${name} off` : `${name} ${i} of 5, ${DB[i] + 12} decibels from center`,
     );
     b.innerHTML = `<span class="dot" style="--dot:${[10, 4, 7, 10, 14, 19][i]}px;--power:${[1, 0.25, 0.42, 0.59, 0.77, 1][i]}" aria-hidden="true"></span>`;
     b.onclick = () => {

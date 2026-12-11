@@ -14,7 +14,7 @@
       }
     },
     "address": "https://niemo.io/evernoise/app/fdroid/repo",
-    "timestamp": 1795623207000,
+    "timestamp": 1796956057000,
     "categories": {
       "Multimedia": {
         "name": {
@@ -26,13 +26,13 @@
   "packages": {
     "io.niemo.evernoise": {
       "metadata": {
-        "added": 1795622287000,
+        "added": 1796956054000,
         "categories": [
           "Multimedia"
         ],
         "changelog": "https://github.com/niembro64/EverNoise/releases",
         "issueTracker": "https://github.com/niembro64/EverNoise/issues",
-        "lastUpdated": 1795622287000,
+        "lastUpdated": 1796956055000,
         "license": "MIT",
         "sourceCode": "https://github.com/niembro64/EverNoise",
         "webSite": "https://niemo.io/evernoise/app/",
@@ -48,6 +48,11 @@
                 "name": "/io.niemo.evernoise/en-US/phoneScreenshots/02-ribbons.png",
                 "sha256": "a61407d831b0513adc85e68a34db9444985297abe8b34397dae7fba3ebeb0124",
                 "size": 485823
+              },
+              {
+                "name": "/io.niemo.evernoise/en-US/phoneScreenshots/03-spectrogram.png",
+                "sha256": "a5eb5866c5a1c4722732bc2dc4590c4a750f365091cb6889afacc184a6d9c38b",
+                "size": 144479
               }
             ]
           }
@@ -72,8 +77,47 @@
         "preferredSigner": "b272f3d8a3691753e149a1b39b2e4bfe0d023a9756d214385106ac80106b6200"
       },
       "versions": {
+        "041218607aead4abd6d648f557e09b82d6e0f036c6485013d9a7a0a392f31388": {
+          "added": 1796956055000,
+          "file": {
+            "name": "/io.niemo.evernoise_2.apk",
+            "sha256": "041218607aead4abd6d648f557e09b82d6e0f036c6485013d9a7a0a392f31388",
+            "size": 135871
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "versionName": "1.1.0",
+            "versionCode": 2,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "b272f3d8a3691753e149a1b39b2e4bfe0d023a9756d214385106ac80106b6200"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              }
+            ]
+          }
+        },
         "012850b57624989b412b7560c2628d09fc6e42fb20b0d8bff477070b3bff3dd3": {
-          "added": 1795622287000,
+          "added": 1796956054000,
           "file": {
             "name": "/io.niemo.evernoise_1.apk",
             "sha256": "012850b57624989b412b7560c2628d09fc6e42fb20b0d8bff477070b3bff3dd3",
